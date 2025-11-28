@@ -29,6 +29,7 @@ extension HomeView {
         @Published var isOpenNewFileView = false
         @Published var scan: VNDocumentCameraScan?
         @Published var isFetchingDocuments = false
+        @Published var isOpenPaywall = false
         
         init() {
             fetchSavedDocuments()
@@ -40,12 +41,13 @@ extension HomeView {
         
         // MARK: Public methods
         
-        func fetchSavedDocuments() {
+        func fetchSavedDocuments(newFileViewDismissed: Bool = false) {
             isFetchingDocuments = true
             Task {
                 do {
                     savedDocuments = try await coreDataService.fetchSavedCodes()?.reversed()
                     isFetchingDocuments = false
+                    isOpenPaywall = savedDocuments?.count ?? 0 == 1 && newFileViewDismissed
                 } catch {
                     isFetchingDocuments = false
                 }

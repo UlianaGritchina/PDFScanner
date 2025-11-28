@@ -54,8 +54,22 @@ struct HomeView: View {
                     viewModel.openNewFileView(scan: scan)
                 }
             }
+            .fullScreenCover(isPresented: $viewModel.isOpenPaywall, content: {
+                NavigationView {
+                    PaywallView()
+                        .toolbar {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button(action: { viewModel.isOpenPaywall = false }) {
+                                    Image(systemName: "xmark")
+                                }
+                            }
+                        }
+                }
+            })
             .sheet(isPresented: $viewModel.isOpenNewFileView,
-                   onDismiss: { viewModel.fetchSavedDocuments() }, content: {
+                   onDismiss: {
+                viewModel.fetchSavedDocuments(newFileViewDismissed: true)
+            }, content: {
                 if let scan = viewModel.scan {
                     NewFileView(scan: scan)
                 }

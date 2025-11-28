@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct PaywallView: View {
+    @State private var isTrialOn = false
     var body: some View {
         ZStack(alignment: .bottom) {
             background
@@ -15,9 +16,17 @@ struct PaywallView: View {
                 VStack {
                     imageView
                     subscriptionInfo
+                    
+                    VStack(spacing: 8) {
+                        trialToggle
+                        subscribeButton
+                    }
+                    .padding()
+                    privacyPolicy
                 }
+                .padding(.bottom, 80)
             }
-            subscribeButton
+            
         }
         .ignoresSafeArea()
     }
@@ -63,6 +72,20 @@ extension PaywallView {
         }
     }
     
+    private var trialToggle: some View {
+        HStack {
+            Text("Free trial enabled")
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(.accentSecondary)
+            Spacer()
+            AppToggle(isOn: $isTrialOn)
+        }
+        .padding(.horizontal, 24)
+        .frame(height: 56)
+        .background(Color.lightGray)
+        .cornerRadius(20)
+    }
+    
     private var subscribeButton: some View {
         Button(action: { }) {
             Text("Try free & subscribe")
@@ -73,7 +96,19 @@ extension PaywallView {
                 .background(Color.accentSecondary)
                 .cornerRadius(20)
         }
-        .padding()
-        .padding(.bottom, 100)
+    }
+    
+    private var privacyPolicy: some View {
+        HStack {
+            Text("Privacy Policy")
+                .frame(width: UIScreen.main.bounds.width / 4)
+            Text("Terms of Use")
+                .frame(width: UIScreen.main.bounds.width / 4)
+            Text("Restore")
+                .frame(width: UIScreen.main.bounds.width / 4)
+        }
+        .font(.system(size: 14))
+        .foregroundStyle(.accentSecondary)
+        .padding(.bottom, 40)
     }
 }
